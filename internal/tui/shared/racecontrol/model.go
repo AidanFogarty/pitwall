@@ -52,7 +52,8 @@ func (m Model) View() string {
 
 	var lines []string
 	for _, msg := range displayMessages {
-		lines = append(lines, msg.Message)
+		style := messageStyle(msg, classify(msg), false)
+		lines = append(lines, m.renderMessage(msg.Message, style))
 	}
 
 	for len(lines) < 7 {
